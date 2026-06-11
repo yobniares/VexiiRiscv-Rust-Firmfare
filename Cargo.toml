@@ -1,0 +1,9 @@
+[package]
+name = "rust_firmware"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+riscv = "0.15"
+riscv-rt = "0.16"
+panic-halt = "1"
