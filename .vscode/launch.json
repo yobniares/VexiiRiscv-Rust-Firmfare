@@ -8,26 +8,30 @@
       "executable": "${workspaceFolder}/target/riscv32imc-unknown-none-elf/debug/rust_firmware",
       "cwd": "${workspaceFolder}",
       "gdbPath": "C:/SysGCC/risc-v/bin/riscv64-unknown-elf-gdb.exe",
+      "toolchainPrefix": "riscv64-unknown-elf",
       "device": "riscv",
       "servertype": "openocd",
       
       "configFiles": [
-                "${workspaceFolder}/vexriscv.cfg",
-                "${workspaceFolder}/vexiiriscv_jtag.tcl"
-            ],
+          "${workspaceFolder}/vexriscv.cfg",
+          "${workspaceFolder}/vexiiriscv_jtag.tcl"
+      ],
 
-            "runToEntryPoint": "main",
+      "runToEntryPoint": "main",
 
-            "postLaunchCommands": [
-                "monitor reset halt"
-            ],
+      "postLaunchCommands": [
+          "monitor reset halt"
+      ],
 
-            "preLaunchCommands": [
-                "set mem inaccessible-by-default off"
-            ],
+      "preLaunchCommands": [
+          "set mem inaccessible-by-default off"
+      ],
 
-            "svdFile": "",
+      "svdFile": "${workspaceFolder}/soc.svd",
+      "definitionPath": "${workspaceFolder}/soc.svd",
+      "showDevDebugOutput": "raw"
     },
+
     {
       "name": "Flash firmware only",
       "type": "cppdbg",

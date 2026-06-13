@@ -1,0 +1,87 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+    "label": "cargo: build",
+    "type": "shell",
+    "command": "cargo",
+    "args": [
+        "build",
+        "--all-features"
+    ],
+    "problemMatcher": "$rustc",
+    "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+},
+{
+    "label": "cargo: build release",
+    "type": "shell",
+    "command": "cargo",
+    "args": [
+        "build",
+        "--all-features",
+        "--release"
+    ],
+    "problemMatcher": "$rustc",
+    "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+},
+        {
+    "label": "svd2rust: generate",
+    "type": "shell",
+    "command": "svd2rust",
+    "args": [
+        "-i",
+        "soc.svd",
+        "--target=riscv"
+    ],
+    "linux": {
+        "command": "sh",
+        "args": [
+            "-c",
+            "svd2rust -i soc.svd --target=riscv && mkdir -p src && mv -f lib.rs src/lib.rs && find . -name '*.rs' -exec rustfmt {} \\;"
+        ]
+    },
+    "osx": {
+        "command": "sh",
+        "args": [
+            "-c",
+            "svd2rust -i soc.svd --target=riscv && mkdir -p src && mv -f lib.rs src/lib.rs && find . -name '*.rs' -exec rustfmt {} \\;"
+        ]
+    },
+    "windows": {
+        "command": "powershell",
+        "args": [
+            "-NoProfile",
+            "-ExecutionPolicy",
+            "Bypass",
+            "-Command",
+            "svd2rust -i .\\soc.svd --target=riscv; if (!(Test-Path src)) { New-Item -ItemType Directory src | Out-Null }; Move-Item -Force .\\lib.rs .\\src\\lib.rs; Get-ChildItem -Recurse -Filter *.rs | ForEach-Object { rustfmt $_.FullName }"
+        ]
+    },
+    "group": {
+        "kind": "build"
+    },
+    "problemMatcher": []
+},
+        {
+    "label": "svd2rust: docs",
+    "type": "shell",
+    "command": "cargo",
+    "args": [
+        "+nightly",
+        "doc",
+        "--all-features",
+        "--target",
+        "x86_64-pc-windows-msvc",
+        "--open"
+    ],
+    "problemMatcher": "$rustc"
+},
+        
+    ]
+}

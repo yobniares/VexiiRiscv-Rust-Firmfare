@@ -1,9 +1,16 @@
 [package]
 name = "rust_firmware"
 version = "0.1.0"
-edition = "2024"
+edition = "2021"
 
 [dependencies]
-riscv = "0.15"
-riscv-rt = "0.16"
-panic-halt = "1"
+critical-section = { version = "1.0", optional = true }
+riscv = { version = "0.13.0", features = ["critical-section-single-hart"] }
+riscv-peripheral = "0.2.0"
+riscv-rt = { version = "0.13.0", optional = true }
+vcell = "0.1.0"
+panic-halt = "1.0"
+
+[features]
+rt = ["riscv-rt"]
+v-trap = ["rt", "riscv-rt/v-trap"]

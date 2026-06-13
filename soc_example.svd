@@ -1,0 +1,364 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<device>
+      <name>MicroSoc</name>
+      <description>
+        A simple RV32 FPGA SoC device
+      </description>
+      <version>1.0</version>
+
+      <cpu>
+        <name>other</name>
+        <endian>little</endian>
+        <revision>r0p0</revision>
+        <mpuPresent>false</mpuPresent>
+        <fpuPresent>false</fpuPresent>
+        <nvicPrioBits>3</nvicPrioBits>
+        <vendorSystickConfig>0</vendorSystickConfig>
+      </cpu>
+      <resetMask>0xFFFFFFFF</resetMask>
+      <width>32</width>
+      <peripherals>
+        <peripheral>
+      <name>UART</name>
+      <description>
+        UART Controller
+      </description>
+      <baseAddress>0x10001000</baseAddress>
+
+      <interrupt>
+      <name>UART_IRQn</name>
+      <description>
+        UART peripheral interrupt
+      </description>
+      <value>1</value>
+    </interrupt>
+
+      <registers>
+        <register>
+      <name>Data</name>
+      <description>
+        A register that contains data info
+      </description>
+      <addressOffset>0x000</addressOffset>
+      <size>32</size>
+      <access>read-write</access>
+      <resetValue>0</resetValue>
+
+      <fields>
+        <field>
+      <name>Read</name>
+      <description>
+        Read field
+      </description>
+      <bitOffset>0</bitOffset>
+      <bitWidth>8</bitWidth>
+      <access>read-only</access>
+      <resetValue>0</resetValue>
+    </field><field>
+      <name>Write</name>
+      <description>
+        Write field
+      </description>
+      <bitOffset>24</bitOffset>
+      <bitWidth>8</bitWidth>
+      <access>write-only</access>
+      <resetValue>0</resetValue>
+    </field>
+      </fields>
+    </register><register>
+      <name>Control and Status</name>
+      <description>
+        
+      </description>
+      <addressOffset>0x004</addressOffset>
+      <size>32</size>
+      <access>read-write</access>
+      <resetValue>0</resetValue>
+
+      <fields>
+        <field>
+      <name>Write Interrupt enable</name>
+      <description>
+        
+      </description>
+      <bitOffset>0</bitOffset>
+      <bitWidth>1</bitWidth>
+      <access>read-write</access>
+      <resetValue>0</resetValue>
+    </field><field>
+      <name>Read Interrupt enable</name>
+      <description>
+        
+      </description>
+      <bitOffset>1</bitOffset>
+      <bitWidth>1</bitWidth>
+      <access>read-write</access>
+      <resetValue>0</resetValue>
+    </field><field>
+      <name>Tx Interrupt</name>
+      <description>
+        
+      </description>
+      <bitOffset>8</bitOffset>
+      <bitWidth>1</bitWidth>
+      <access>write-only</access>
+      <resetValue>0</resetValue>
+    </field><field>
+      <name>Rx Interrupt</name>
+      <description>
+        
+      </description>
+      <bitOffset>9</bitOffset>
+      <bitWidth>1</bitWidth>
+      <access>write-only</access>
+      <resetValue>0</resetValue>
+    </field><field>
+      <name>Tx Valid</name>
+      <description>
+        
+      </description>
+      <bitOffset>15</bitOffset>
+      <bitWidth>1</bitWidth>
+      <access>write-only</access>
+      <resetValue>0</resetValue>
+    </field><field>
+      <name>TX FIFO Free bytes</name>
+      <description>
+        
+      </description>
+      <bitOffset>16</bitOffset>
+      <bitWidth>8</bitWidth>
+      <access>read-only</access>
+      <resetValue>0</resetValue>
+    </field><field>
+      <name>RX FIFO used bytes</name>
+      <description>
+        
+      </description>
+      <bitOffset>24</bitOffset>
+      <bitWidth>8</bitWidth>
+      <access>write-only</access>
+      <resetValue>0</resetValue>
+    </field>
+      </fields>
+    </register><register>
+      <name>Clock Divider</name>
+      <description>
+        
+      </description>
+      <addressOffset>0x008</addressOffset>
+      <size>32</size>
+      <access>read-write</access>
+      <resetValue>0</resetValue>
+
+      <fields>
+        
+      </fields>
+    </register><register>
+      <name>Frame Config</name>
+      <description>
+        
+      </description>
+      <addressOffset>0x00C</addressOffset>
+      <size>32</size>
+      <access>read-write</access>
+      <resetValue>0</resetValue>
+
+      <fields>
+        <field>
+      <name>Length</name>
+      <description>
+        
+      </description>
+      <bitOffset>0</bitOffset>
+      <bitWidth>8</bitWidth>
+      <access>write-only</access>
+      <resetValue>0</resetValue>
+    </field><field>
+      <name>Parity</name>
+      <description>
+        
+      </description>
+      <bitOffset>8</bitOffset>
+      <bitWidth>8</bitWidth>
+      <access>read-only</access>
+      <resetValue>0</resetValue>
+    </field><field>
+      <name>Stop</name>
+      <description>
+        
+      </description>
+      <bitOffset>16</bitOffset>
+      <bitWidth>8</bitWidth>
+      <access>read-only</access>
+      <resetValue>0</resetValue>
+    </field>
+      </fields>
+    </register><register>
+      <name>Misc</name>
+      <description>
+        
+      </description>
+      <addressOffset>0x010</addressOffset>
+      <size>32</size>
+      <access>read-write</access>
+      <resetValue>0</resetValue>
+
+      <fields>
+        <field>
+      <name>Read Error</name>
+      <description>
+        
+      </description>
+      <bitOffset>0</bitOffset>
+      <bitWidth>1</bitWidth>
+      <access>read-write</access>
+      <resetValue>0</resetValue>
+    </field><field>
+      <name>Read Overflow Error</name>
+      <description>
+        
+      </description>
+      <bitOffset>8</bitOffset>
+      <bitWidth>1</bitWidth>
+      <access>read-write</access>
+      <resetValue>0</resetValue>
+    </field><field>
+      <name>Read break</name>
+      <description>
+        
+      </description>
+      <bitOffset>8</bitOffset>
+      <bitWidth>1</bitWidth>
+      <access>write-only</access>
+      <resetValue>0</resetValue>
+    </field><field>
+      <name>Read break detected</name>
+      <description>
+        
+      </description>
+      <bitOffset>8</bitOffset>
+      <bitWidth>1</bitWidth>
+      <access>read-only</access>
+      <resetValue>0</resetValue>
+    </field><field>
+      <name>Read break detected 2 idk</name>
+      <description>
+        
+      </description>
+      <bitOffset>9</bitOffset>
+      <bitWidth>1</bitWidth>
+      <access>write-only</access>
+      <resetValue>0</resetValue>
+    </field><field>
+      <name>Write break set</name>
+      <description>
+        
+      </description>
+      <bitOffset>10</bitOffset>
+      <bitWidth>1</bitWidth>
+      <access>read-write</access>
+      <resetValue>0</resetValue>
+    </field><field>
+      <name>Write break reset</name>
+      <description>
+        
+      </description>
+      <bitOffset>11</bitOffset>
+      <bitWidth>1</bitWidth>
+      <access>read-write</access>
+      <resetValue>0</resetValue>
+    </field>
+      </fields>
+    </register>
+      </registers>
+
+    </peripheral><peripheral>
+      <name>Demo Peripheral</name>
+      <description>
+        Demo peripheral Controller
+      </description>
+      <baseAddress>0x10003000</baseAddress>
+
+      <interrupt>
+      <name>Demo_IRQn</name>
+      <description>
+        Demo peripheral interrupt
+      </description>
+      <value>3</value>
+    </interrupt>
+
+      <registers>
+        <register>
+      <name>LED</name>
+      <description>
+        A register that contains LED data
+      </description>
+      <addressOffset>0x000</addressOffset>
+      <size>32</size>
+      <access>read-write</access>
+      <resetValue>0</resetValue>
+
+      <fields>
+        <field>
+      <name>LED bits</name>
+      <description>
+        LED bits
+      </description>
+      <bitOffset>0</bitOffset>
+      <bitWidth>6</bitWidth>
+      <access>read-write</access>
+      <resetValue>0</resetValue>
+    </field>
+      </fields>
+    </register><register>
+      <name>BTN</name>
+      <description>
+        A register that contains buttons data
+      </description>
+      <addressOffset>0x004</addressOffset>
+      <size>32</size>
+      <access>read-only</access>
+      <resetValue>0</resetValue>
+
+      <fields>
+        <field>
+      <name>BTN bits</name>
+      <description>
+        BTN bits
+      </description>
+      <bitOffset>0</bitOffset>
+      <bitWidth>1</bitWidth>
+      <access>read-only</access>
+      <resetValue>0</resetValue>
+    </field>
+      </fields>
+    </register><register>
+      <name>Interrupt Controller</name>
+      <description>
+        Which buttons to enable interrupt on
+      </description>
+      <addressOffset>0x010</addressOffset>
+      <size>32</size>
+      <access>read-write</access>
+      <resetValue>0</resetValue>
+
+      <fields>
+        <field>
+      <name>Interrupt bits</name>
+      <description>
+        Interrupts according to BTN positions
+      </description>
+      <bitOffset>0</bitOffset>
+      <bitWidth>1</bitWidth>
+      <access>read-write</access>
+      <resetValue>0</resetValue>
+    </field>
+      </fields>
+    </register>
+      </registers>
+
+    </peripheral>
+      </peripherals>
+
+    </device>

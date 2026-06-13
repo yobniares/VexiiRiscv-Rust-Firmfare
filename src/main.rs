@@ -8,29 +8,33 @@ mod config {
 
 use config::*;
 use riscv::asm::delay;
+use rust_firmware::Peripherals;
+
 // make sure the panic handler is linked in
 extern crate panic_halt;
-
-const GPIO_OUT: *mut u32 =
-    SYSTEM_PERIPHERAL_DEMO_NODE_ADDR as *mut u32;
 
 pub fn sleep_ms(ms: u32) {
     delay(SYSTEM_FREQUENCY_HZ / 1000 * ms);
 }
 
-// Use `main` as the entry point of this application, which may not return.
+// Blinky
 #[riscv_rt::entry]
 fn main() -> ! {
-    // initialization
-    unsafe {
-        loop {
-            GPIO_OUT.write_volatile(1);
+    let peripherals: Peripherals = Peripherals::take().unwrap();
 
-            sleep_ms(100);
+    loop {
+        peripherals
+            .demo_peripheral
+            .led()
+            .write(|w| unsafe { w.ledbits().bits(1) });
 
-            GPIO_OUT.write_volatile(0);
+        sleep_ms(100);
 
-            sleep_ms(100);
-        }
+        peripherals
+            .demo_peripheral
+            .led()
+            .write(|w| unsafe { w.ledbits().bits(0) });
+
+        sleep_ms(100);
     }
 }

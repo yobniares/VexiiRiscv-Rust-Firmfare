@@ -1,9 +1,14 @@
 [build]
 target = "riscv32imc-unknown-none-elf"
+rustdocflags = [
+    "--cfg", "docsrs",
+    "--generate-link-to-definition",
+    "-Z", "unstable-options"
+]
 
 [target.riscv32imc-unknown-none-elf]
 rustflags = [
-    "-C",
-    "link-arg=-Tmemory.x",
+    "-C","link-arg=-Tmemory.x",
+    "-C","link-arg=-Tdevice.x",
     "-C", "link-arg=-Tlink.x",
 ]
